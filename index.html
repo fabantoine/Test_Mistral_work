@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulation d'Induction Électromagnétique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧲 Simulation d'Induction Électromagnétique</h1>
+            <p class="subtitle">Comprendre la Loi de Lenz et le rendement des alternateurs</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="simulation">Simulation</button>
+            <button class="tab-btn" data-tab="theory">Théorie</button>
+            <button class="tab-btn" data-tab="calculator">Calculateur</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+        </nav>
+
+        <!-- Tab: Simulation -->
+        <div id="simulation" class="tab-content active">
+            <div class="simulation-container">
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <h3>Paramètres de la Simulation</h3>
+                        
+                        <div class="control">
+                            <label for="magneticField">Champ Magnétique (T)</label>
+                            <input type="range" id="magneticField" min="0.1" max="2" step="0.1" value="1">
+                            <span class="value" id="magneticFieldValue">1.0 T</span>
+                        </div>
+
+                        <div class="control">
+                            <label for="coilArea">Surface de la Bobine (m²)</label>
+                            <input type="range" id="coilArea" min="0.01" max="0.5" step="0.01" value="0.1">
+                            <span class="value" id="coilAreaValue">0.10 m²</span>
+                        </div>
+
+                        <div class="control">
+                            <label for="coilTurns">Nombre de Spires</label>
+                            <input type="range" id="coilTurns" min="1" max="100" step="1" value="50">
+                            <span class="value" id="coilTurnsValue">50</span>
+                        </div>
+
+                        <div class="control">
+                            <label for="rotationSpeed">Vitesse de Rotation (rad/s)</label>
+                            <input type="range" id="rotationSpeed" min="1" max="100" step="1" value="50">
+                            <span class="value" id="rotationSpeedValue">50 rad/s</span>
+                        </div>
+
+                        <div class="control">
+                            <label for="resistance">Résistance du Circuit (Ω)</label>
+                            <input type="range" id="resistance" min="0.1" max="10" step="0.1" value="2">
+                            <span class="value" id="resistanceValue">2.0 Ω</span>
+                        </div>
+
+                        <div class="control">
+                            <label for="angle">Angle Initial (degrés)</label>
+                            <input type="range" id="angle" min="0" max="360" step="1" value="0">
+                            <span class="value" id="angleValue">0°</span>
+                        </div>
+
+                        <button id="startStopBtn" class="btn primary">Démarrer</button>
+                        <button id="resetBtn" class="btn secondary">Réinitialiser</button>
+                    </div>
+
+                    <div class="results-panel">
+                        <h3>Résultats en Temps Réel</h3>
+                        
+                        <div class="result">
+                            <span class="label">Flux Magnétique (Wb):</span>
+                            <span class="value" id="fluxValue">0.00</span>
+                        </div>
+
+                        <div class="result">
+                            <span class="label">Tension Induite (V):</span>
+                            <span class="value" id="inducedVoltageValue">0.00</span>
+                        </div>
+
+                        <div class="result">
+                            <span class="label">Courant Induit (A):</span>
+                            <span class="value" id="inducedCurrentValue">0.00</span>
+                        </div>
+
+                        <div class="result">
+                            <span class="label">Puissance (W):</span>
+                            <span class="value" id="powerValue">0.00</span>
+                        </div>
+
+                        <div class="result">
+                            <span class="label">Direction du Courant:</span>
+                            <span class="value" id="currentDirectionValue">-</span>
+                        </div>
+
+                        <div class="result highlight">
+                            <span class="label">Rendement:</span>
+                            <span class="value" id="efficiencyValue">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <canvas id="simulationCanvas"></canvas>
+                    <div class="visual-info">
+                        <p>🔄 <strong>Loi de Lenz:</strong> Le courant induit s'oppose à la variation du flux qui l'a produit.</p>
+                        <p>⚡ <strong>Induction:</strong> La tension est proportionnelle à la vitesse de variation du flux.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Theory -->
+        <div id="theory" class="tab-content">
+            <div class="theory-container">
+                <article class="theory-section">
+                    <h2>📚 Théorie de l'Induction Électromagnétique</h2>
+                    
+                    <div class="theory-card">
+                        <h3>1. Loi de Faraday</h3>
+                        <p>La tension induite <em>ε</em> dans un circuit est proportionnelle à la vitesse de variation du flux magnétique <em>Φ</em> à travers le circuit :</p>
+                        <div class="equation">
+                            ε = -N × (dΦ/dt)
+                        </div>
+                        <ul>
+                            <li><em>ε</em> : Tension induite (V)</li>
+                            <li><em>N</em> : Nombre de spires</li>
+                            <li><em>Φ</em> : Flux magnétique (Wb)</li>
+                            <li><em>t</em> : Temps (s)</li>
+                        </ul>
+                        <p>Le signe négatif exprime la <strong>Loi de Lenz</strong>.</p>
+                    </div>
+
+                    <div class="theory-card">
+                        <h3>2. Loi de Lenz</h3>
+                        <p>Le courant induit circule dans un sens tel qu'il s'oppose à la cause qui l'a produit.</p>
+                        <p><strong>Exemple:</strong> Si vous approchez un aimant d'une bobine, le courant induit créera un champ magnétique qui repoussera l'aimant.</p>
+                        <div class="lenz-diagram">
+                            <div class="magnet">N</div>
+                            <div class="coil">⬤⬤⬤</div>
+                            <div class="magnet">S</div>
+                        </div>
+                        <p>→ Courant induit: <strong>Anti-horaire</strong> (s'oppose à l'approche du pôle Nord)</p>
+                    </div>
+
+                    <div class="theory-card">
+                        <h3>3. Flux Magnétique</h3>
+                        <p>Le flux magnétique à travers une surface est donné par :</p>
+                        <div class="equation">
+                            Φ = B × A × cos(θ)
+                        </div>
+                        <ul>
+                            <li><em>B</em> : Champ magnétique (T)</li>
+                            <li><em>A</em> : Surface (m²)</li>
+                            <li><em>θ</em> : Angle entre B et la normale à la surface</li>
+                        </ul>
+                        <p>Dans un alternateur, θ change avec la rotation, ce qui fait varier le flux et induit une tension.</p>
+                    </div>
+
+                    <div class="theory-card">
+                        <h3>4. Alternateur</h3>
+                        <p>Un alternateur convertit l'énergie mécanique en énergie électrique grâce à l'induction électromagnétique.</p>
+                        <div class="equation">
+                            ε_max = N × B × A × ω
+                        </div>
+                        <ul>
+                            <li><em>ε_max</em> : Tension maximale (V)</li>
+                            <li><em>ω</em> : Vitesse angulaire (rad/s)</li>
+                        </ul>
+                        <p><strong>Rendement:</strong> Le rendement d'un alternateur est le rapport entre la puissance électrique de sortie et la puissance mécanique d'entrée.</p>
+                        <div class="equation">
+                            η = (P_électrique / P_mécanique) × 100%
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="theory-sidebar">
+                    <h3>💡 Applications Pratiques</h3>
+                    <ul>
+                        <li><strong>Centrales électriques:</strong> Les alternateurs transforment l'énergie mécanique (eau, vent, vapeur) en électricité.</li>
+                        <li><strong>Dynamos de vélo:</strong> Transforment l'énergie mécanique de la roue en électricité pour l'éclairage.</li>
+                        <li><strong>Chargeurs sans fil:</strong> Utilisent l'induction électromagnétique pour charger les appareils.</li>
+                        <li><strong>Transformateurs:</strong> Utilisent l'induction pour changer la tension du courant alternatif.</li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Tab: Calculator -->
+        <div id="calculator" class="tab-content">
+            <div class="calculator-container">
+                <h2>🧮 Calculateur d'Induction Électromagnétique</h2>
+                
+                <div class="calculator-section">
+                    <h3>Calcul de la Tension Induite</h3>
+                    <div class="calculator-grid">
+                        <div class="calc-input">
+                            <label for="calcB">Champ Magnétique (B)</label>
+                            <input type="number" id="calcB" value="1" step="0.1" min="0">
+                            <span>T</span>
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcA">Surface (A)</label>
+                            <input type="number" id="calcA" value="0.1" step="0.01" min="0">
+                            <span>m²</span>
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcN">Nombre de Spires (N)</label>
+                            <input type="number" id="calcN" value="50" step="1" min="1">
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcOmega">Vitesse Angulaire (ω)</label>
+                            <input type="number" id="calcOmega" value="50" step="1" min="0">
+                            <span>rad/s</span>
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcTheta">Angle (θ)</label>
+                            <input type="number" id="calcTheta" value="0" step="1" min="0" max="360">
+                            <span>°</span>
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcDt">Variation de Temps (Δt)</label>
+                            <input type="number" id="calcDt" value="0.1" step="0.01" min="0.01">
+                            <span>s</span>
+                        </div>
+                    </div>
+                    <button id="calculateBtn" class="btn primary">Calculer</button>
+                    
+                    <div class="calculator-results">
+                        <div class="calc-result">
+                            <span class="label">Flux Magnétique (Φ):</span>
+                            <span class="value" id="calcFlux">0.00 Wb</span>
+                        </div>
+                        <div class="calc-result">
+                            <span class="label">Variation de Flux (ΔΦ):</span>
+                            <span class="value" id="calcDeltaFlux">0.00 Wb</span>
+                        </div>
+                        <div class="calc-result">
+                            <span class="label">Tension Induite (ε):</span>
+                            <span class="value" id="calcVoltage">0.00 V</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-section">
+                    <h3>Calcul du Rendement d'un Alternateur</h3>
+                    <div class="calculator-grid">
+                        <div class="calc-input">
+                            <label for="calcPout">Puissance de Sortie (P_out)</label>
+                            <input type="number" id="calcPout" value="1000" step="1" min="0">
+                            <span>W</span>
+                        </div>
+                        <div class="calc-input">
+                            <label for="calcPin">Puissance d'Entrée (P_in)</label>
+                            <input type="number" id="calcPin" value="1200" step="1" min="0">
+                            <span>W</span>
+                        </div>
+                    </div>
+                    <button id="calculateEfficiencyBtn" class="btn primary">Calculer le Rendement</button>
+                    
+                    <div class="calculator-results">
+                        <div class="calc-result highlight">
+                            <span class="label">Rendement (η):</span>
+                            <span class="value" id="calcEfficiency">0%</span>
+                        </div>
+                        <div class="calc-result">
+                            <span class="label">Pertes:</span>
+                            <span class="value" id="calcLosses">0 W</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Quiz -->
+        <div id="quiz" class="tab-content">
+            <div class="quiz-container">
+                <h2>🎯 Quiz sur l'Induction Électromagnétique</h2>
+                
+                <div class="quiz-controls">
+                    <span class="quiz-counter">Question <span id="questionNumber">1</span> sur <span id="totalQuestions">5</span></span>
+                    <span class="quiz-score">Score: <span id="quizScore">0</span> points</span>
+                </div>
+
+                <div class="quiz-question" id="quizQuestion">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                
+                <button id="nextQuestionBtn" class="btn primary" style="display: none;">Question Suivante</button>
+                <button id="restartQuizBtn" class="btn secondary" style="display: none;">Recommencer le Quiz</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Créé avec ❤️ pour l'apprentissage de la physique | <a href="https://github.com/fabantoine/Test_Mistral_work" target="_blank">Voir le code source</a></p>
+        </footer>
+    </div>
+
+    <script src="physics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
